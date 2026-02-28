@@ -1,3 +1,4 @@
+//MG24 code for just takeoff and throttle adjustment when it receives values over Serial1 (D6&D7) (HC12) in the format xxx,xxx,xxx,xxx,x,x from an analog joystick reading
 #include <LSM6DS3.h>
 #include <Wire.h>
 #include "em_gpio.h"
@@ -87,7 +88,6 @@ void loop() {
       float rCorr = (roll * Kp) + rErr_int + ((roll - rErr_prev) * Kd);
       pErr_prev = pitch; rErr_prev = roll;
 
-      // Corrected motor mixing for physical layout
       motorPower[0] = targetBaseThrottle - pCorr - rCorr; // FL (D0 / PC0)
       motorPower[1] = targetBaseThrottle - pCorr + rCorr; // FR (D2 / PC2)
       motorPower[2] = targetBaseThrottle + pCorr + rCorr; // BR (D3 / PC3)
